@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Morosini — Chemins de Lumière sur Mesure | Showroom 750 m² Athus</title>
+  <meta name="description" content="Éclairage architectural LED encastré sur mesure sans structure visible. Chantier propre sans poussière en Belgique et au Grand-Duché de Luxembourg. Showroom 750 m² à Athus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0A1424;
+      --bg-card: #122138;
+      --bg-card-light: #182B47;
+      --gold: #E2BE57;
+      --gold-hover: #F0CF6B;
+      --text-white: #FFFFFF;
+      --text-muted: #CBD5E1;
+      --green-be: #16A34A;
+      --green-lu: #0D9488;
+      --blue-maps: #2563EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #0A1424 0%, #102039 50%, #0A1424 100%);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      padding-bottom: 40px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(10, 20, 36, 0.95);
+      border-bottom: 1px solid rgba(226, 190, 87, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 2.5px;
+      color: var(--text-white);
+    }
+    .badge-top {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      border: 1px solid rgba(226, 190, 87, 0.45);
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(226, 190, 87, 0.1);
+    }
+    .hero {
+      position: relative;
+      width: 100%;
+    }
+    .hero img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .section {
+      padding: 24px 20px 10px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      color: var(--text-white);
+    }
+    .benefits {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+    .benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .benefits li span.check {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .benefits li strong {
+      color: var(--text-white);
+    }
+
+    /* Quick 3-field Lead Form Card */
+    .form-card {
+      margin: 8px 16px 22px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .form-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .form-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #0B1628;
+      color: var(--text-white);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--gold);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #E2BE57 0%, #C89D32 100%);
+      color: #0A1424;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 4px 15px rgba(226, 190, 87, 0.35);
+    }
+    .btn-submit:hover {
+      background: var(--gold-hover);
+    }
+    .form-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+    #success-msg {
+      display: none;
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid #22C55E;
+      color: #DCFCE7;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Direct Call & Showroom Buttons */
+    .actions-box {
+      padding: 0 16px 20px;
+    }
+    .actions-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .btn-be {
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+    .btn-lu {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    }
+    .btn-maps {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Gallery 2x2 */
+    .gallery-title {
+      padding: 10px 20px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0 16px 20px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 10px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Showroom Card */
+    .showroom-card {
+      margin: 0 16px 20px;
+      background: var(--bg-card-light);
+      border: 1px solid rgba(226, 190, 87, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .showroom-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .showroom-header img {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .showroom-info h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .showroom-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .google-rating {
+      background: rgba(10, 20, 36, 0.6);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #FDE047;
+      font-weight: 600;
+    }
+    .google-rating span {
+      display: block;
+      color: var(--text-muted);
+      font-weight: 400;
+      font-style: italic;
+      margin-top: 2px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      padding: 10px 20px;
+    }
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">M</div>
+        <div class="brand-name">MOROSINI</div>
+      </div>
+      <div class="badge-top">Showroom 750 m² · Athus</div>
+    </div>
+
+    <div class="hero">
+      <img src="card_01_clean.jpg" alt="Chemins de lumière signés Morosini" />
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">Éclairage Architectural Intégré</div>
+      <h1>Votre chemin de lumière sur mesure, sans structure visible ni poussière</h1>
+      <ul class="benefits">
+        <li><span class="check">✓</span><div><strong>100 % dessiné pour votre pièce :</strong> salon, cuisine, salle à manger ou salle de bains (même sous pente).</div></li>
+        <li><span class="check">✓</span><div><strong>Zéro structure visible :</strong> rails LED encastrés dans votre plafond tendu ou plâtre ultra-lisse.</div></li>
+        <li><span class="check">✓</span><div><strong>Chantier propre et sans poussière :</strong> pose soignée par nos propres équipes dans votre pièce déjà meublée.</div></li>
+      </ul>
+    </div>
+
+    <!-- Formulaire Rapide en 3 champs -->
+    <div class="form-card" id="demande">
+      <div class="form-title">DEMANDER UNE ÉTUDE GRATUITE</div>
+      <div class="form-sub">3 informations suffisent — nous vous recontactons en toute simplicité, sans engagement.</div>
+      <form id="leadForm" action="https://formsubmit.co/info@morosini.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouveau Lead Meta Ads — Chemins de Lumière Morosini" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="field">
+          <label for="nom">Votre nom & prénom *</label>
+          <input type="text" id="nom" name="Nom_Prenom" placeholder="Ex. Jean Dupont" required />
+        </div>
+        <div class="field">
+          <label for="tel">Votre numéro de téléphone *</label>
+          <input type="tel" id="tel" name="Telephone" placeholder="Ex. +32 470... ou +352 621..." required />
+        </div>
+        <div class="field">
+          <label for="projet">Votre commune & pièce à illuminer *</label>
+          <input type="text" id="projet" name="Commune_et_Piece" placeholder="Ex. Arlon — Salon / Mersch — Cuisine" required />
+        </div>
+        <div class="field">
+          <label for="pref">Comment préférez-vous avancer ?</label>
+          <select id="pref" name="Preference_Contact">
+            <option value="Rappel téléphonique pour en discuter">📞 Être rappelé(e) par un conseiller</option>
+            <option value="Rendez-vous au Showroom de 750 m² à Athus">🏛️ Visiter le Showroom de 750 m² à Athus</option>
+            <option value="Visite technique à domicile">🏠 Demander une étude sur place</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Recevoir mon étude personnalisée →</button>
+      </form>
+      <div id="success-msg">
+        <strong>Merci ! Votre demande est prête.</strong><br/>
+        Notre équipe Morosini vous recontacte très rapidement.
+      </div>
+      <div class="form-note">🔒 Vos coordonnées restent strictement confidentielles chez Morosini.</div>
+    </div>
+
+    <!-- Boutons d'action directs (Belgique / Luxembourg / GPS Showroom) -->
+    <div class="actions-box">
+      <div class="actions-label">Ou contactez directement notre Showroom</div>
+      <a href="tel:+3263371473" class="action-btn btn-be">
+        📞 Appeler Showroom Belgique : +32 63 37 14 73
+      </a>
+      <a href="tel:+35223651529" class="action-btn btn-lu">
+        📞 Appeler Équipe Luxembourg : +352 23 65 15 29
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Morosini+4+Rue+des+Deux+Luxembourg+6791+Athus" target="_blank" rel="noopener" class="action-btn btn-maps">
+        🗺️ Itinéraire GPS vers le Showroom d'Athus
+      </a>
+    </div>
+
+    <!-- Galerie des réalisations -->
+    <div class="gallery-title">Exemples de réalisations sur mesure</div>
+    <div class="gallery-grid">
+      <img src="card_02_clean.jpg" alt="Tracé LED sur mesure Morosini" />
+      <img src="card_03_clean.jpg" alt="Rails LED encastrés sans structure visible" />
+      <img src="card_04_clean.jpg" alt="Adaptation toute pièce et sous pente" />
+      <img src="card_05_clean.jpg" alt="Chantier propre et sans poussière" />
+    </div>
+
+    <!-- Encart Showroom -->
+    <div class="showroom-card">
+      <div class="showroom-header">
+        <img src="card_06_clean.jpg" alt="Showroom Morosini Athus" />
+        <div class="showroom-info">
+          <h3>SHOWROOM MOROSINI (750 M²)</h3>
+          <p>📍 4 Rue des Deux Luxembourg<br/>6791 Athus (Frontière BE / LU)<br/>Parking privé gratuit devant l'entrée</p>
+        </div>
+      </div>
+      <div class="google-rating">
+        ★★★★★ 4,7 / 5 sur Google
+        <span>« Ils conseillent sans pousser à la dépense. Travail d'une propreté irréprochable. »</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Morosini (ML Concept) · <a href="https://www.morosini.com" target="_blank">www.morosini.com</a>
+    </div>
+  </div>
+</body>
+</html>
