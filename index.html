@@ -10,12 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0A1424;
-      --bg-card: #122138;
-      --bg-card-light: #162844;
-      --gold: #E2BE57;
-      --gold-hover: #F0CF6B;
-      --gold-border: rgba(226, 190, 87, 0.55);
+      --bg-dark: #001B3A;
+      --bg-brand: #002C5B;
+      --bg-card: #00264F;
+      --bg-input: #00152E;
+      --gold: #DFBD5E;
+      --gold-hover: #ECCE73;
+      --gold-border: rgba(223, 189, 94, 0.58);
       --text-white: #FFFFFF;
       --text-muted: #CBD5E1;
     }
@@ -30,56 +31,51 @@
     .container {
       max-width: 540px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #0A1424 0%, #102039 50%, #0A1424 100%);
+      background: linear-gradient(180deg, #002C5B 0%, #001F42 50%, #001833 100%);
       min-height: 100vh;
-      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      box-shadow: 0 0 40px rgba(0,0,0,0.65);
       padding-bottom: 40px;
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(10, 20, 36, 0.96);
-      border-bottom: 1px solid rgba(226, 190, 87, 0.3);
+      padding: 12px 18px;
+      background: #002C5B;
+      border-bottom: 1.5px solid rgba(223, 189, 94, 0.38);
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: var(--gold);
-      font-size: 16px;
-      letter-spacing: 1px;
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
-    .brand-name {
+    .brand-tagline {
+      font-size: 9.5px;
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 2.5px;
-      color: var(--text-white);
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
     }
     .badge-top {
       font-size: 11px;
       font-weight: 600;
       color: var(--gold);
-      border: 1px solid rgba(226, 190, 87, 0.45);
-      padding: 4px 10px;
+      border: 1px solid rgba(223, 189, 94, 0.55);
+      padding: 5px 11px;
       border-radius: 20px;
-      background: rgba(226, 190, 87, 0.1);
+      background: rgba(0, 21, 46, 0.55);
+      white-space: nowrap;
     }
     .hero {
       position: relative;
@@ -131,7 +127,7 @@
       color: var(--text-white);
     }
 
-    /* Quick 3-field Lead Form Card — 100% Charte Bleu Nuit & Or */
+    /* Quick 3-field Lead Form Card — 100% Charte Morosini Bleu #002C5B & Or #DFBD5E */
     .form-card {
       margin: 6px 16px 24px;
       background: var(--bg-card);
@@ -166,8 +162,8 @@
       width: 100%;
       padding: 13px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(226, 190, 87, 0.35);
-      background: #08101E;
+      border: 1px solid rgba(223, 189, 94, 0.42);
+      background: var(--bg-input);
       color: var(--text-white);
       font-family: inherit;
       font-size: 14.5px;
@@ -175,19 +171,19 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .field input::placeholder {
-      color: #64748B;
+      color: #7C93B0;
     }
     .field input:focus, .field select:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(226, 190, 87, 0.18);
+      box-shadow: 0 0 0 2px rgba(223, 189, 94, 0.22);
     }
     .btn-submit {
       width: 100%;
       padding: 15px 18px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(135deg, #E2BE57 0%, #C89D32 100%);
-      color: #0A1424;
+      background: linear-gradient(135deg, #E5C467 0%, #C89E36 100%);
+      color: #001B3A;
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 800;
@@ -195,7 +191,7 @@
       letter-spacing: 0.6px;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 4px 16px rgba(226, 190, 87, 0.3);
+      box-shadow: 0 4px 16px rgba(223, 189, 94, 0.3);
       transition: transform 0.15s, opacity 0.2s;
     }
     .btn-submit:hover {
@@ -213,7 +209,7 @@
     }
     #success-msg {
       display: none;
-      background: rgba(226, 190, 87, 0.14);
+      background: rgba(223, 189, 94, 0.14);
       border: 1.5px solid var(--gold);
       color: var(--text-white);
       padding: 18px 16px;
@@ -229,7 +225,7 @@
       margin-bottom: 6px;
     }
 
-    /* Direct Call & Showroom Buttons — 100% Charte Bleu Nuit & Or (Zéro vert / bleu criard) */
+    /* Direct Call & Showroom Buttons — 100% Charte Officielle Morosini Bleu #002C5B & Or #DFBD5E */
     .actions-box {
       padding: 0 16px 24px;
     }
@@ -251,7 +247,7 @@
       border-radius: 12px;
       text-decoration: none;
       margin-bottom: 10px;
-      background: linear-gradient(135deg, #122138 0%, #0D182B 100%);
+      background: linear-gradient(135deg, #002C5B 0%, #001D3D 100%);
       border: 1.5px solid var(--gold-border);
       color: var(--text-white);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
@@ -259,7 +255,7 @@
     }
     .action-btn:hover, .action-btn:active {
       border-color: var(--gold);
-      background: #172A46;
+      background: #00356E;
       transform: translateY(-1px);
     }
     .action-left {
@@ -271,8 +267,8 @@
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      background: rgba(226, 190, 87, 0.14);
-      border: 1px solid rgba(226, 190, 87, 0.45);
+      background: rgba(223, 189, 94, 0.15);
+      border: 1px solid rgba(223, 189, 94, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -321,14 +317,14 @@
       border-radius: 10px;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border: 1px solid rgba(226, 190, 87, 0.25);
+      border: 1px solid rgba(223, 189, 94, 0.35);
     }
 
     /* Showroom Card */
     .showroom-card {
       margin: 0 16px 20px;
       background: var(--bg-card);
-      border: 1px solid rgba(226, 190, 87, 0.4);
+      border: 1px solid rgba(223, 189, 94, 0.45);
       border-radius: 16px;
       padding: 18px;
     }
@@ -357,8 +353,8 @@
       color: var(--text-muted);
     }
     .google-rating {
-      background: rgba(8, 16, 30, 0.75);
-      border: 1px solid rgba(226, 190, 87, 0.25);
+      background: rgba(0, 21, 46, 0.78);
+      border: 1px solid rgba(223, 189, 94, 0.3);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12.5px;
@@ -375,8 +371,16 @@
     .footer {
       text-align: center;
       font-size: 12px;
-      color: #64748B;
-      padding: 10px 20px;
+      color: #94A3B8;
+      padding: 14px 20px 6px;
+    }
+    .footer-logo {
+      width: 110px;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto 10px;
+      display: block;
+      border: 1px solid rgba(223, 189, 94, 0.3);
     }
     .footer a {
       color: var(--gold);
@@ -388,8 +392,7 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">
-        <div class="brand-icon">M</div>
-        <div class="brand-name">MOROSINI</div>
+        <img src="logo_morosini.png" alt="Logo Officiel Morosini" class="brand-logo" />
       </div>
       <div class="badge-top">Showroom 750 m² · Athus</div>
     </div>
@@ -446,7 +449,7 @@
       <div class="form-note">🔒 Vos coordonnées restent strictement confidentielles chez Morosini.</div>
     </div>
 
-    <!-- Boutons d'action directs — 100% Charte Bleu Nuit & Or -->
+    <!-- Boutons d'action directs — 100% Charte Officielle Morosini Bleu #002C5B & Or #DFBD5E -->
     <div class="actions-box">
       <div class="actions-label">Ou contactez directement notre Showroom</div>
       <a href="tel:+3263371473" class="action-btn">
@@ -506,6 +509,7 @@
     </div>
 
     <div class="footer">
+      <img src="logo_morosini_carre.jpg" alt="Morosini — Exigeants, comme vous" class="footer-logo" />
       © 2026 Morosini (ML Concept) · <a href="https://www.morosini.com" target="_blank">www.morosini.com</a>
     </div>
   </div>
