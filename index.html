@@ -8,6 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Meta Pixel Code Morosini (1810912766172214) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1810912766172214');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {content_name: 'Mini-Page Chemins de Lumiere Morosini'});
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1810912766172214&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel Code -->
   <style>
     :root {
       --bg-dark: #001B3A;
@@ -417,7 +433,7 @@
       <div class="form-sub">Laissez-nous vos coordonnées en 15 secondes, notre équipe vous recontacte sans engagement.</div>
       <form id="leadForm">
         <input type="hidden" name="_subject" value="Nouveau Lead Meta Ads — Chemins de Lumière Morosini" />
-        <input type="hidden" name="_cc" value="info@morosini.com" />
+        <input type="hidden" name="_cc" value="jonathan.morosini@morosini.com,info@morosini.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <div class="field">
@@ -515,6 +531,44 @@
   </div>
 
   <script>
+    // Suivi du temps passé sur la mini-page (paliers 10s, 30s, 60s)
+    [10, 30, 60].forEach(function(sec) {
+      setTimeout(function() {
+        if (typeof fbq === 'function') {
+          fbq('trackCustom', 'TimeOnPage_' + sec + 's', {seconds: sec});
+        }
+      }, sec * 1000);
+    });
+
+    // Suivi du début de remplissage du formulaire (pour mesurer le taux d'abandon : FormStart vs Lead)
+    var formStarted = false;
+    document.querySelectorAll('#leadForm input, #leadForm select').forEach(function(el) {
+      el.addEventListener('focus', function() {
+        if (!formStarted) {
+          formStarted = true;
+          if (typeof fbq === 'function') {
+            fbq('trackCustom', 'FormStart', {form: 'Chemins_de_Lumiere'});
+          }
+        }
+      });
+    });
+
+    // Suivi des clics sur les 3 boutons d'action directs (Appel BE, Appel LU, GPS Showroom Athus)
+    document.querySelectorAll('.action-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var href = btn.getAttribute('href') || '';
+        if (typeof fbq === 'function') {
+          if (href.indexOf('tel:+32') === 0) {
+            fbq('track', 'Contact', {country: 'BE', phone: '+3263371473'});
+          } else if (href.indexOf('tel:+352') === 0) {
+            fbq('track', 'Contact', {country: 'LU', phone: '+35223651529'});
+          } else if (href.indexOf('google.com/maps') !== -1) {
+            fbq('track', 'FindLocation', {location: 'Showroom_Athus_750m2'});
+          }
+        }
+      });
+    });
+
     document.getElementById('leadForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -525,8 +579,16 @@
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
 
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'Etude_Chemins_de_Lumiere',
+          city: payload.Ville_Commune || '',
+          wish: payload.Souhait || ''
+        });
+      }
+
       try {
-        const res = await fetch('https://formsubmit.co/ajax/jonathan.morosini@morosini.com', {
+        const res = await fetch('https://formsubmit.co/ajax/1d708175f8bb1695a1fe9281643cadaf', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
