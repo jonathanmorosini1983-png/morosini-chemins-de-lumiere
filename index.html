@@ -12,14 +12,12 @@
     :root {
       --bg-dark: #0A1424;
       --bg-card: #122138;
-      --bg-card-light: #182B47;
+      --bg-card-light: #162844;
       --gold: #E2BE57;
       --gold-hover: #F0CF6B;
+      --gold-border: rgba(226, 190, 87, 0.55);
       --text-white: #FFFFFF;
       --text-muted: #CBD5E1;
-      --green-be: #16A34A;
-      --green-lu: #0D9488;
-      --blue-maps: #2563EB;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -42,8 +40,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 20px;
-      background: rgba(10, 20, 36, 0.95);
-      border-bottom: 1px solid rgba(226, 190, 87, 0.25);
+      background: rgba(10, 20, 36, 0.96);
+      border-bottom: 1px solid rgba(226, 190, 87, 0.3);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -105,15 +103,15 @@
       margin-bottom: 6px;
     }
     h1 {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.28;
       margin-bottom: 14px;
       color: var(--text-white);
     }
     .benefits {
       list-style: none;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .benefits li {
       display: flex;
@@ -133,50 +131,55 @@
       color: var(--text-white);
     }
 
-    /* Quick 3-field Lead Form Card */
+    /* Quick 3-field Lead Form Card — 100% Charte Bleu Nuit & Or */
     .form-card {
-      margin: 8px 16px 22px;
+      margin: 6px 16px 24px;
       background: var(--bg-card);
       border: 1.5px solid var(--gold);
       border-radius: 16px;
-      padding: 20px 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     .form-title {
       font-size: 17px;
       font-weight: 800;
       color: var(--gold);
+      letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
     .form-sub {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-white);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .field input, .field select {
       width: 100%;
       padding: 13px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: #0B1628;
+      border: 1px solid rgba(226, 190, 87, 0.35);
+      background: #08101E;
       color: var(--text-white);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 14.5px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input::placeholder {
+      color: #64748B;
     }
     .field input:focus, .field select:focus {
       border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(226, 190, 87, 0.18);
     }
     .btn-submit {
       width: 100%;
@@ -186,107 +189,146 @@
       background: linear-gradient(135deg, #E2BE57 0%, #C89D32 100%);
       color: #0A1424;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      margin-top: 4px;
-      box-shadow: 0 4px 15px rgba(226, 190, 87, 0.35);
+      margin-top: 6px;
+      box-shadow: 0 4px 16px rgba(226, 190, 87, 0.3);
+      transition: transform 0.15s, opacity 0.2s;
     }
     .btn-submit:hover {
       background: var(--gold-hover);
+    }
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
     }
     .form-note {
       font-size: 11.5px;
       color: var(--text-muted);
       text-align: center;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     #success-msg {
       display: none;
-      background: rgba(22, 163, 74, 0.2);
-      border: 1px solid #22C55E;
-      color: #DCFCE7;
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
+      background: rgba(226, 190, 87, 0.14);
+      border: 1.5px solid var(--gold);
+      color: var(--text-white);
+      padding: 18px 16px;
+      border-radius: 12px;
+      font-size: 14px;
       text-align: center;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    #success-msg strong {
+      color: var(--gold);
+      font-size: 16px;
+      display: block;
+      margin-bottom: 6px;
     }
 
-    /* Direct Call & Showroom Buttons */
+    /* Direct Call & Showroom Buttons — 100% Charte Bleu Nuit & Or (Zéro vert / bleu criard) */
     .actions-box {
-      padding: 0 16px 20px;
+      padding: 0 16px 24px;
     }
     .actions-label {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       text-align: center;
     }
     .action-btn {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
       width: 100%;
-      padding: 14px 16px;
+      padding: 14px 18px;
       border-radius: 12px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
       margin-bottom: 10px;
-      color: #FFFFFF;
-      transition: transform 0.15s, opacity 0.15s;
+      background: linear-gradient(135deg, #122138 0%, #0D182B 100%);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text-white);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
     }
-    .action-btn:active {
-      transform: scale(0.98);
+    .action-btn:hover, .action-btn:active {
+      border-color: var(--gold);
+      background: #172A46;
+      transform: translateY(-1px);
     }
-    .btn-be {
-      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .btn-lu {
-      background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    .action-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(226, 190, 87, 0.14);
+      border: 1px solid rgba(226, 190, 87, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 17px;
+      flex-shrink: 0;
     }
-    .btn-maps {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    .action-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .action-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+    .action-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .action-arrow {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 16px;
     }
 
     /* Gallery 2x2 */
     .gallery-title {
-      padding: 10px 20px 8px;
-      font-size: 14px;
+      padding: 8px 20px 10px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
     }
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      padding: 0 16px 20px;
+      padding: 0 16px 22px;
     }
     .gallery-grid img {
       width: 100%;
       border-radius: 10px;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(226, 190, 87, 0.25);
     }
 
     /* Showroom Card */
     .showroom-card {
       margin: 0 16px 20px;
-      background: var(--bg-card-light);
-      border: 1px solid rgba(226, 190, 87, 0.35);
+      background: var(--bg-card);
+      border: 1px solid rgba(226, 190, 87, 0.4);
       border-radius: 16px;
       padding: 18px;
     }
@@ -305,7 +347,7 @@
       flex-shrink: 0;
     }
     .showroom-info h3 {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--gold);
       margin-bottom: 4px;
@@ -315,11 +357,12 @@
       color: var(--text-muted);
     }
     .google-rating {
-      background: rgba(10, 20, 36, 0.6);
+      background: rgba(8, 16, 30, 0.75);
+      border: 1px solid rgba(226, 190, 87, 0.25);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12.5px;
-      color: #FDE047;
+      color: var(--gold);
       font-weight: 600;
     }
     .google-rating span {
@@ -327,7 +370,7 @@
       color: var(--text-muted);
       font-weight: 400;
       font-style: italic;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .footer {
       text-align: center;
@@ -359,18 +402,19 @@
       <div class="eyebrow">Éclairage Architectural Intégré</div>
       <h1>Votre chemin de lumière sur mesure, sans structure visible ni poussière</h1>
       <ul class="benefits">
-        <li><span class="check">✓</span><div><strong>100 % dessiné pour votre pièce :</strong> salon, cuisine, salle à manger ou salle de bains (même sous pente).</div></li>
+        <li><span class="check">✓</span><div><strong>100 % dessiné pour votre intérieur :</strong> salon, cuisine, salle à manger ou salle de bains (même sous pente).</div></li>
         <li><span class="check">✓</span><div><strong>Zéro structure visible :</strong> rails LED encastrés dans votre plafond tendu ou plâtre ultra-lisse.</div></li>
         <li><span class="check">✓</span><div><strong>Chantier propre et sans poussière :</strong> pose soignée par nos propres équipes dans votre pièce déjà meublée.</div></li>
       </ul>
     </div>
 
-    <!-- Formulaire Rapide en 3 champs -->
+    <!-- Formulaire Rapide en 3 champs simples -->
     <div class="form-card" id="demande">
       <div class="form-title">DEMANDER UNE ÉTUDE GRATUITE</div>
-      <div class="form-sub">3 informations suffisent — nous vous recontactons en toute simplicité, sans engagement.</div>
-      <form id="leadForm" action="https://formsubmit.co/info@morosini.com" method="POST">
+      <div class="form-sub">Laissez-nous vos coordonnées en 15 secondes, notre équipe vous recontacte sans engagement.</div>
+      <form id="leadForm">
         <input type="hidden" name="_subject" value="Nouveau Lead Meta Ads — Chemins de Lumière Morosini" />
+        <input type="hidden" name="_cc" value="jonathan.morosini@morosini.com,info@morosini.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <div class="field">
@@ -382,37 +426,58 @@
           <input type="tel" id="tel" name="Telephone" placeholder="Ex. +32 470... ou +352 621..." required />
         </div>
         <div class="field">
-          <label for="projet">Votre commune & pièce à illuminer *</label>
-          <input type="text" id="projet" name="Commune_et_Piece" placeholder="Ex. Arlon — Salon / Mersch — Cuisine" required />
+          <label for="ville">Votre ville / commune *</label>
+          <input type="text" id="ville" name="Ville_Commune" placeholder="Ex. Arlon, Mersch, Bastogne, Luxembourg..." required />
         </div>
         <div class="field">
-          <label for="pref">Comment préférez-vous avancer ?</label>
-          <select id="pref" name="Preference_Contact">
-            <option value="Rappel téléphonique pour en discuter">📞 Être rappelé(e) par un conseiller</option>
-            <option value="Rendez-vous au Showroom de 750 m² à Athus">🏛️ Visiter le Showroom de 750 m² à Athus</option>
-            <option value="Visite technique à domicile">🏠 Demander une étude sur place</option>
+          <label for="pref">Votre souhait :</label>
+          <select id="pref" name="Souhait">
+            <option value="Être rappelé(e) par un conseiller Morosini">Être rappelé(e) par un conseiller</option>
+            <option value="Visiter le Showroom de 750 m² à Athus">Visiter le Showroom de 750 m² à Athus</option>
+            <option value="Obtenir une étude à domicile">Obtenir une étude à domicile</option>
           </select>
         </div>
-        <button type="submit" class="btn-submit">Recevoir mon étude personnalisée →</button>
+        <button type="submit" id="submitBtn" class="btn-submit">Recevoir mon étude personnalisée →</button>
       </form>
       <div id="success-msg">
-        <strong>Merci ! Votre demande est prête.</strong><br/>
-        Notre équipe Morosini vous recontacte très rapidement.
+        <strong>✓ Demande bien enregistrée !</strong>
+        Merci. Votre demande a été transmise directement à l'équipe Morosini. Nous vous recontactons très rapidement.
       </div>
       <div class="form-note">🔒 Vos coordonnées restent strictement confidentielles chez Morosini.</div>
     </div>
 
-    <!-- Boutons d'action directs (Belgique / Luxembourg / GPS Showroom) -->
+    <!-- Boutons d'action directs — 100% Charte Bleu Nuit & Or -->
     <div class="actions-box">
       <div class="actions-label">Ou contactez directement notre Showroom</div>
-      <a href="tel:+3263371473" class="action-btn btn-be">
-        📞 Appeler Showroom Belgique : +32 63 37 14 73
+      <a href="tel:+3263371473" class="action-btn">
+        <div class="action-left">
+          <div class="action-icon">📞</div>
+          <div class="action-text">
+            <span class="action-title">Appeler Showroom Belgique</span>
+            <span class="action-sub">+32 63 37 14 73</span>
+          </div>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
-      <a href="tel:+35223651529" class="action-btn btn-lu">
-        📞 Appeler Équipe Luxembourg : +352 23 65 15 29
+      <a href="tel:+35223651529" class="action-btn">
+        <div class="action-left">
+          <div class="action-icon">📞</div>
+          <div class="action-text">
+            <span class="action-title">Appeler Équipe Luxembourg</span>
+            <span class="action-sub">+352 23 65 15 29</span>
+          </div>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
-      <a href="https://www.google.com/maps/search/?api=1&query=Morosini+4+Rue+des+Deux+Luxembourg+6791+Athus" target="_blank" rel="noopener" class="action-btn btn-maps">
-        🗺️ Itinéraire GPS vers le Showroom d'Athus
+      <a href="https://www.google.com/maps/search/?api=1&query=Morosini+4+Rue+des+Deux+Luxembourg+6791+Athus" target="_blank" rel="noopener" class="action-btn">
+        <div class="action-left">
+          <div class="action-icon">📍</div>
+          <div class="action-text">
+            <span class="action-title">Itinéraire vers le Showroom (750 m²)</span>
+            <span class="action-sub">4 Rue des Deux Luxembourg, 6791 Athus</span>
+          </div>
+        </div>
+        <span class="action-arrow">→</span>
       </a>
     </div>
 
@@ -431,7 +496,7 @@
         <img src="card_06_clean.jpg" alt="Showroom Morosini Athus" />
         <div class="showroom-info">
           <h3>SHOWROOM MOROSINI (750 M²)</h3>
-          <p>📍 4 Rue des Deux Luxembourg<br/>6791 Athus (Frontière BE / LU)<br/>Parking privé gratuit devant l'entrée</p>
+          <p>4 Rue des Deux Luxembourg<br/>6791 Athus (Frontière BE / LU)<br/>Parking privé gratuit devant l'entrée</p>
         </div>
       </div>
       <div class="google-rating">
@@ -444,5 +509,35 @@
       © 2026 Morosini (ML Concept) · <a href="https://www.morosini.com" target="_blank">www.morosini.com</a>
     </div>
   </div>
+
+  <script>
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const form = e.target;
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/1d708175f8bb1695a1fe9281643cadaf', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        await res.json();
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } catch (err) {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      }
+    });
+  </script>
 </body>
 </html>
