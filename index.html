@@ -405,6 +405,7 @@
       <div class="form-sub">Laissez-nous vos coordonnées en 15 secondes, notre équipe vous recontacte sans engagement.</div>
       <form id="leadForm">
         <input type="hidden" name="_subject" value="Nouveau Lead Meta Ads — Chemins de Lumière Morosini" />
+        <input type="hidden" name="_cc" value="jonathan.morosini@morosini.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <div class="field">
@@ -513,15 +514,18 @@
       const payload = Object.fromEntries(formData.entries());
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/jonathan.morosini@morosini.com", {
+        const reqOpts = {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
           body: JSON.stringify(payload)
-        });
-        await res.json();
+        };
+        await Promise.allSettled([
+          fetch("https://formsubmit.co/ajax/1d708175f8bb1695a1fe9281643cadaf", reqOpts),
+          fetch("https://formsubmit.co/ajax/jonathan.morosini@morosini.com", reqOpts)
+        ]);
         form.style.display = "none";
         document.getElementById("success-msg").style.display = "block";
       } catch (err) {
